@@ -1,14 +1,14 @@
 ﻿. "$PSScriptRoot\chung.ps1"
-$Host.UI.RawUI.WindowTitle = 'VieNeu-TTS - Cài đặt'
+$Host.UI.RawUI.WindowTitle = 'Giọng Đọc AI - Cài đặt'
 Clear-Host
 Write-Host ''
 Write-Host '  ==================================================' -ForegroundColor Cyan
-Write-Host '   CÀI ĐẶT GIỌNG ĐỌC AI TIẾNG VIỆT VieNeu-TTS' -ForegroundColor Cyan
+Write-Host '   CÀI ĐẶT GIỌNG ĐỌC AI TIẾNG VIỆT (kênh Tech Dễ Hiểu)' -ForegroundColor Cyan
 Write-Host '   Miễn phí - Mã nguồn mở - Chạy offline trên máy bạn' -ForegroundColor Cyan
 Write-Host '  ==================================================' -ForegroundColor Cyan
 Write-Host "  Thư mục cài: $R" -ForegroundColor DarkGray
 Write-Host '  Mọi thứ nằm gọn trong thư mục này. Muốn gỡ: xóa thư mục là xong.' -ForegroundColor DarkGray
-function Buoc($n, $t) { Write-Host ''; Write-Host "  [$n/5] $t" -ForegroundColor Green }
+function Buoc($n, $t) { Write-Host ''; Write-Host "  [$n/6] $t" -ForegroundColor Green }
 
 Buoc 1 'Tải công cụ uv (khoảng 20 MB)...'
 if (-not (Test-Path $UV)) {
@@ -21,15 +21,15 @@ if (-not (Test-Path $UV)) {
 if (-not (Test-Path $UV)) { Loi 'Không tìm thấy uv.exe sau khi giải nén.' }
 Write-Host '        OK' -ForegroundColor DarkGreen
 
-Buoc 2 'Tải Python 3.12 riêng cho VieNeu (không ảnh hưởng máy)...'
+Buoc 2 'Tải Python 3.12 riêng cho app (không ảnh hưởng máy)...'
 if (-not (Test-Path $PY)) {
   & $UV venv "$R\tools\venv" --python 3.12
   if ($LASTEXITCODE -ne 0) { Loi 'Không tạo được môi trường Python.' }
 }
 Write-Host '        OK' -ForegroundColor DarkGreen
 
-Buoc 3 'Cài VieNeu-TTS và thư viện (vài phút, tùy tốc độ mạng)...'
-& $UV pip install --python $PY vieneu msvc-runtime
+Buoc 3 'Cài mô hình VieNeu-TTS và thư viện (vài phút, tùy tốc độ mạng)...'
+& $UV pip install --python $PY vieneu msvc-runtime av send2trash
 if ($LASTEXITCODE -ne 0) { Loi 'Cài VieNeu-TTS không thành công.' }
 Write-Host '        OK' -ForegroundColor DarkGreen
 
@@ -42,10 +42,21 @@ Buoc 5 'Tải mô hình giọng (khoảng 600 MB) và thử tạo giọng...'
 & $PY "$R\scripts\kiem_tra.py"
 if ($LASTEXITCODE -ne 0) { Loi 'Chạy thử không thành công.' }
 
+Buoc 6 'Tạo biểu tượng "Giọng Đọc AI" ngoài Desktop...'
+try {
+  & "$PSScriptRoot\loi_tat.ps1"
+  Write-Host '        OK' -ForegroundColor DarkGreen
+} catch {
+  Write-Host '        Không tạo được biểu tượng. Bạn vẫn mở app bằng file 2_MO_VIENEU.bat nhé.' -ForegroundColor Yellow
+}
+
 Write-Host ''
 Write-Host '  ==================================================' -ForegroundColor Green
 Write-Host '   CÀI ĐẶT XONG!' -ForegroundColor Green
-Write-Host '   Bây giờ hãy nhấp đúp file 2_MO_VIENEU.bat' -ForegroundColor Green
+Write-Host '   Lần sau: nhấp đúp biểu tượng "Giọng Đọc AI" ngoài Desktop' -ForegroundColor Green
+Write-Host '   (hoặc file 2_MO_VIENEU.bat trong thư mục này).' -ForegroundColor Green
 Write-Host '  ==================================================' -ForegroundColor Green
 Write-Host ''
-Read-Host '  Nhấn Enter để đóng cửa sổ này'
+Write-Host '  Đang mở app lần đầu...' -ForegroundColor Cyan
+Start-Sleep -Seconds 3
+& "$PSScriptRoot\mo_vieneu.ps1"
