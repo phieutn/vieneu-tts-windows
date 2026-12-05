@@ -21,7 +21,8 @@ Bộ cài này dùng mô hình mã nguồn mở [VieNeu-TTS](https://github.com/
 2. Nhấp đúp **`1_CAI_DAT.bat`** và chờ đến khi hiện chữ **CÀI ĐẶT XONG!** (5–15 phút tùy mạng).
    - Nếu Windows hiện **"Windows protected your PC"**: bấm **More info** → **Run anyway**. Cảnh báo này xuất hiện với mọi file tải từ mạng; toàn bộ code nằm công khai trong repo này để bạn tự kiểm tra.
 3. Nhấp đúp **`2_MO_VIENEU.bat`**. Trình duyệt sẽ tự mở giao diện VieNeu:
-   - Dán văn bản → chọn giọng → bấm tạo giọng → nghe và tải file về.
+   - Dán văn bản → chọn giọng → bấm **TẠO GIỌNG ĐỌC** → nghe và tải file về.
+   - File giọng cũng tự lưu trong thư mục `giong_da_tao`.
    - **Giữ cửa sổ đen mở** trong lúc dùng. Đóng nó khi muốn tắt.
 
 ## Gỡ cài đặt
@@ -37,6 +38,8 @@ Chỉ cần **xóa thư mục** đã giải nén. Bộ cài **không cài gì v�
 | 3 | Cài gói `vieneu` và `msvc-runtime` từ PyPI |
 | 4 | Tự sửa lỗi crash trên máy có Visual C++ Runtime cũ (dùng DLL mới trong `tools\venv`, không đụng vào Windows) |
 | 5 | Tải mô hình giọng (~600 MB) vào `tools\models` và tạo thử file `giong_thu.wav` |
+
+`2_MO_VIENEU.bat` chạy giao diện web đơn giản (`scripts\giao_dien.py`) tại `http://127.0.0.1:7860`, **chỉ trong máy bạn**, không mở ra Internet.
 
 ## Gặp lỗi?
 
