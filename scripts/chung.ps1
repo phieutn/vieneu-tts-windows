@@ -12,6 +12,7 @@ $env:HF_HOME = "$R\tools\models"
 $env:HF_HUB_DISABLE_SYMLINKS_WARNING = '1'
 $env:HF_HUB_DISABLE_TELEMETRY = '1'
 $env:GRADIO_ANALYTICS_ENABLED = 'False'
+$env:GRADIO_SHARE = 'False'
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONWARNINGS = 'ignore'
 $UV = "$R\tools\uv\uv.exe"
