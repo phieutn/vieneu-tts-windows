@@ -23,6 +23,8 @@ Bộ cài này dùng mô hình mã nguồn mở [VieNeu-TTS](https://github.com/
 3. Nhấp đúp **`2_MO_VIENEU.bat`**. Trình duyệt sẽ tự mở giao diện VieNeu:
    - Dán văn bản → chọn giọng → bấm **TẠO GIỌNG ĐỌC** → nghe và tải file về.
    - File giọng cũng tự lưu trong thư mục `giong_da_tao`.
+   - Có **thanh chỉnh tốc độ** (0,7x – 1,5x) và nút chèn hiệu ứng **cười, thở dài, e hèm** (tính năng thử nghiệm của VieNeu).
+   - Mỗi lần tối đa **10.000 ký tự** (khoảng 8 phút âm thanh). Văn bản dài thì chia nhỏ ra.
    - **Giữ cửa sổ đen mở** trong lúc dùng. Đóng nó khi muốn tắt.
 
 ## Gỡ cài đặt
