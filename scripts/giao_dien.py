@@ -51,10 +51,40 @@ def dem_ky_tu(van_ban):
     return f"{n:,} / {TOI_DA_KY_TU:,} ký tự · khoảng {giay // 60} phút {giay % 60} giây âm thanh{canh_bao}".replace(",", ".")
 
 
-def tao_giong(van_ban, ten_giong, toc_do, progress=gr.Progress()):
+CHE_DO_CO_SAN = "Giọng có sẵn (25 giọng)"
+CHE_DO_CUA_TOI = "🎤 Giọng mẫu của tôi"
+
+
+def kiem_tra_giong_mau(duong_dan):
+    if not duong_dan:
+        raise gr.Error("Bạn chưa ghi âm hoặc tải lên giọng mẫu (mục Tạo giọng của riêng bạn).")
+    try:
+        thong_tin = sf.info(duong_dan)
+        do_dai = thong_tin.frames / thong_tin.samplerate
+    except Exception:
+        do_dai = None
+    if do_dai is not None and do_dai < 2:
+        raise gr.Error(f"Giọng mẫu chỉ dài {do_dai:.1f} giây, cần ít nhất 3 giây.")
+    return duong_dan
+
+
+def doc_mot_doan(doan, che_do, ten_giong, giong_mau):
+    if che_do == CHE_DO_CUA_TOI:
+        try:
+            a = tts.infer(doan, ref_audio=giong_mau, denoise=True)
+        except TypeError:
+            a = tts.infer(doan, ref_audio=giong_mau)
+    else:
+        a = tts.infer(doan, voice=MA_GIONG[ten_giong])
+    return np.asarray(a, dtype=np.float32).reshape(-1)
+
+
+def tao_giong(van_ban, che_do, ten_giong, giong_mau, toc_do, progress=gr.Progress()):
     van_ban = (van_ban or "").strip()
     if not van_ban:
         raise gr.Error("Bạn chưa nhập văn bản.")
+    if che_do == CHE_DO_CUA_TOI:
+        giong_mau = kiem_tra_giong_mau(giong_mau)
     if len(van_ban) > TOI_DA_KY_TU:
         raise gr.Error(f"Văn bản dài {len(van_ban)} ký tự. Mỗi lần tối đa {TOI_DA_KY_TU} ký tự, hãy chia nhỏ ra nhé.")
     cac_doan = chia_doan(van_ban)
@@ -63,7 +93,7 @@ def tao_giong(van_ban, ten_giong, toc_do, progress=gr.Progress()):
     bat_dau = time.time()
     for i, doan in enumerate(cac_doan):
         progress((i, len(cac_doan)), desc=f"Đang đọc đoạn {i + 1}/{len(cac_doan)}")
-        a = np.asarray(tts.infer(doan, voice=MA_GIONG[ten_giong]), dtype=np.float32).reshape(-1)
+        a = doc_mot_doan(doan, che_do, ten_giong, giong_mau)
         am_thanh += [a, nghi]
     ket_qua = doi_toc_do(np.concatenate(am_thanh), toc_do)
     ten_file = time.strftime("giong_%Y%m%d_%H%M%S.wav")
@@ -100,9 +130,18 @@ with gr.Blocks(title="VieNeu-TTS - Giọng đọc AI tiếng Việt") as app:
         nut_tho_dai = gr.Button("😮‍💨 Chèn thở dài", size="sm")
         nut_e_hem = gr.Button("🗣️ Chèn e hèm", size="sm")
     gr.Markdown("<small>Hiệu ứng là tính năng thử nghiệm của VieNeu: có câu rất tự nhiên, có câu chưa. Hãy thử vài lần nhé!</small>")
+    o_che_do = gr.Radio([CHE_DO_CO_SAN, CHE_DO_CUA_TOI], value=CHE_DO_CO_SAN, label="② Dùng giọng nào?")
     with gr.Row():
-        o_giong = gr.Dropdown(TEN_GIONG, value=MAC_DINH, label="② Chọn giọng đọc (25 giọng: Bắc, Trung, Nam)", scale=3)
+        o_giong = gr.Dropdown(TEN_GIONG, value=MAC_DINH, label="Chọn giọng có sẵn (Bắc, Trung, Nam)", scale=3)
         o_toc_do = gr.Slider(0.7, 1.5, value=1.0, step=0.05, label="Tốc độ đọc (1 = bình thường)", scale=2)
+    with gr.Group(visible=False) as nhom_giong_mau:
+        gr.Markdown(
+            "### 🎤 Tạo giọng của riêng bạn\n"
+            "Bấm **micro** để ghi âm, hoặc **tải file** (.wav, .mp3) lên. "
+            "Nói rõ ràng **3–8 giây**, ở chỗ yên tĩnh. Giọng mẫu vui, buồn hay gằn giọng thì AI sẽ cố bắt chước theo sắc thái đó.\n\n"
+            "<small>⚠️ Chỉ dùng giọng của bạn hoặc của người đã đồng ý. Không dùng để giả giọng người khác.</small>"
+        )
+        o_giong_mau = gr.Audio(sources=["microphone", "upload"], type="filepath", label="Giọng mẫu (3–8 giây)")
     nut = gr.Button("③ 🎙️ TẠO GIỌNG ĐỌC", variant="primary", size="lg", elem_id="nut-tao")
     o_ket_qua = gr.Audio(label="④ Kết quả: bấm ▶ để nghe, bấm ⬇ để tải về", type="filepath")
     o_thong_bao = gr.Markdown()
@@ -111,7 +150,9 @@ with gr.Blocks(title="VieNeu-TTS - Giọng đọc AI tiếng Việt") as app:
     nut_cuoi.click(lambda t: (t or "").rstrip() + " [cười] ", o_van_ban, o_van_ban)
     nut_tho_dai.click(lambda t: (t or "").rstrip() + " [thở dài] ", o_van_ban, o_van_ban)
     nut_e_hem.click(lambda t: (t or "").rstrip() + " [hắng giọng] ", o_van_ban, o_van_ban)
-    nut.click(tao_giong, [o_van_ban, o_giong, o_toc_do], [o_ket_qua, o_thong_bao])
+    o_che_do.change(lambda c: (gr.update(visible=c == CHE_DO_CO_SAN), gr.update(visible=c == CHE_DO_CUA_TOI)),
+                    o_che_do, [o_giong, nhom_giong_mau])
+    nut.click(tao_giong, [o_van_ban, o_che_do, o_giong, o_giong_mau, o_toc_do], [o_ket_qua, o_thong_bao])
 
 if __name__ == "__main__":
     print("Giao diện đã sẵn sàng. Trình duyệt sẽ tự mở.")
