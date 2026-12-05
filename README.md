@@ -19,11 +19,12 @@ Bộ cài này dùng mô hình mã nguồn mở [VieNeu-TTS](https://github.com/
 1. Bấm nút xanh **Code** → **Download ZIP**, rồi giải nén (chuột phải → *Extract All*) vào ổ nào cũng được, ví dụ `D:\` hoặc `E:\`.
    - Mẹo: nên đặt ở đường dẫn **ngắn, không dấu**, ví dụ `D:\vieneu-tts-windows-main`.
 2. Nhấp đúp **`1_CAI_DAT.bat`** và chờ đến khi hiện chữ **CÀI ĐẶT XONG!** (5–15 phút tùy mạng).
-   - Nếu Windows hiện **"Windows protected your PC"**: bấm **More info** → **Run anyway**. Cảnh báo này xuất hiện với mọi file tải từ mạng; toàn bộ code nằm công khai trong repo này để bạn tự kiểm tra.
+   - Nếu Windows hỏi **"Open File – Security Warning"**: bấm **Run**. Nếu hiện **"Windows protected your PC"**: bấm **More info** → **Run anyway**. Cảnh báo này xuất hiện với mọi file tải từ mạng; toàn bộ code nằm công khai trong repo này để bạn tự kiểm tra.
 3. Nhấp đúp **`2_MO_VIENEU.bat`**. Trình duyệt sẽ tự mở giao diện VieNeu:
    - Dán văn bản → chọn giọng → bấm **TẠO GIỌNG ĐỌC** → nghe và tải file về.
    - File giọng cũng tự lưu trong thư mục `giong_da_tao`.
    - Có **thanh chỉnh tốc độ** (0,7x – 1,5x) và nút chèn hiệu ứng **cười, thở dài, e hèm** (tính năng thử nghiệm của VieNeu).
+   - **🎤 Tạo giọng của riêng bạn:** chọn "Giọng mẫu của tôi", ghi âm bằng micro hoặc tải lên 3–8 giây giọng nói, AI sẽ đọc bằng giọng đó. *Chỉ dùng giọng của bạn hoặc người đã đồng ý.*
    - Mỗi lần tối đa **10.000 ký tự** (khoảng 8 phút âm thanh). Văn bản dài thì chia nhỏ ra.
    - **Giữ cửa sổ đen mở** trong lúc dùng. Đóng nó khi muốn tắt.
 
