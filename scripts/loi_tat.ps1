@@ -3,7 +3,7 @@
 $R = Split-Path -Parent $PSScriptRoot
 $desk = [Environment]::GetFolderPath('Desktop')
 $lnk = Join-Path $desk 'Giọng Đọc AI.lnk'
-if (-not ('LoiTatTDH' -as [type])) {
+if (-not ('LoiTatTDH2' -as [type])) {
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
@@ -39,10 +39,11 @@ public interface IPersistFileTDH {
   void SaveCompleted([MarshalAs(UnmanagedType.LPWStr)] string f);
   void GetCurFile([MarshalAs(UnmanagedType.LPWStr)] out string f);
 }
-public static class LoiTatTDH {
-  public static void Tao(string lnk, string target, string wd, string icon, string desc) {
+public static class LoiTatTDH2 {
+  public static void Tao(string lnk, string target, string args, string wd, string icon, string desc) {
     IShellLinkWTDH l = (IShellLinkWTDH)new ShellLinkTDH();
     l.SetPath(target);
+    l.SetArguments(args);
     l.SetWorkingDirectory(wd);
     l.SetIconLocation(icon, 0);
     l.SetDescription(desc);
@@ -52,5 +53,7 @@ public static class LoiTatTDH {
 }
 "@
 }
-[LoiTatTDH]::Tao($lnk, (Join-Path $R '2_MO_VIENEU.bat'), $R, (Join-Path $R 'scripts\giong_doc_ai.ico'), 'Mở Giọng Đọc AI (kênh Tech Dễ Hiểu)')
+$pyw = Join-Path $R 'tools\venv\Scripts\pythonw.exe'
+$kd = '"' + (Join-Path $R 'scripts\khoi_dong.py') + '"'
+[LoiTatTDH2]::Tao($lnk, $pyw, $kd, $R, (Join-Path $R 'scripts\giong_doc_ai.ico'), 'Mở Giọng Đọc AI (kênh Tech Dễ Hiểu)')
 if (-not (Test-Path -LiteralPath $lnk)) { throw 'Không tạo được biểu tượng.' }

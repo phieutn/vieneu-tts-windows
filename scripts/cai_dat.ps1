@@ -57,6 +57,6 @@ Write-Host '   Lần sau: nhấp đúp biểu tượng "Giọng Đọc AI" ngoà
 Write-Host '   (hoặc file 2_MO_VIENEU.bat trong thư mục này).' -ForegroundColor Green
 Write-Host '  ==================================================' -ForegroundColor Green
 Write-Host ''
-Write-Host '  Đang mở app lần đầu...' -ForegroundColor Cyan
-Start-Sleep -Seconds 3
-& "$PSScriptRoot\mo_vieneu.ps1"
+Write-Host '  Đang mở app lần đầu... (cửa sổ này sẽ tự đóng)' -ForegroundColor Cyan
+Start-Process -FilePath "$R\tools\venv\Scripts\pythonw.exe" -ArgumentList "`"$R\scripts\khoi_dong.py`"" -WorkingDirectory $R
+Start-Sleep -Seconds 5

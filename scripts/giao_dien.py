@@ -478,6 +478,7 @@ ICON = {
     "tai": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
     "tai-nghe": '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
     "them": '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+    "nguon": '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>',
     "dung": '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/>',
 }
 
@@ -706,6 +707,21 @@ button { cursor: pointer !important; }
   padding: 1px 8px; margin-right: 6px; vertical-align: 1px; }
 .chon [data-testid="block-info"] { display: inline-flex !important; align-items: center; }
 .chon [data-testid="block-info"]::before { color: var(--cam); background-color: var(--cam); }
+.hang-chan { align-items: center !important; justify-content: center !important; gap: 12px !important; flex-wrap: wrap !important; }
+.hang-chan > .block { flex: 0 0 auto !important; width: auto !important; }
+.hang-chan .chan-trang { padding: 6px 0 !important; }
+.dau-trang { flex-wrap: nowrap !important; align-items: center !important; }
+.dau-trang > button, .dau-trang > .block { align-self: center !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+.dau-trang > .block { background: transparent !important; border: none !important; box-shadow: none !important;
+  padding: 0 !important; flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+.dau-trang > .block.dt-ten { flex: 1 1 auto !important; }
+.dau-trang .nhan span { margin-left: 6px; }
+.nut-tat { background: rgba(255,255,255,.16) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 999px !important; font-size: 14px !important; font-weight: 600 !important; padding: 5px 14px !important;
+  min-width: 0 !important; box-shadow: none !important; flex: 0 0 auto !important; margin-left: 4px !important; }
+.nut-tat:hover { background: #DC2626 !important; border-color: #DC2626 !important; color: #fff !important; }
+.da-tat { text-align: center; background: #FFF4EC; border: 1px solid #FDBA8C; color: var(--cam-dam); border-radius: 12px;
+  padding: 12px; font-size: 15px; font-weight: 600; }
 #tt-bao { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; background: #E8590C; color: #fff; text-align: center;
   font-size: 16px; font-weight: 600; padding: 10px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
 #tt-bao a { color: #fff; text-decoration: underline; }
@@ -713,10 +729,8 @@ button { cursor: pointer !important; }
 .hoi-thay-chu { font-size: 14px; color: var(--cam-dam); font-weight: 600; }
 """
 
-DAU_TRANG = """<div class="dau-trang">
-  <div class="ten">""" + svg("mic", 28) + """Giọng Đọc AI · Tech Dễ Hiểu</div>
-  <div class="nhan"><span>Miễn phí</span><span>Chạy offline</span><span>Tiếng Việt</span></div>
-</div>"""
+TIEU_DE = '<div class="ten">' + svg("mic", 28) + 'Giọng Đọc AI · Tech Dễ Hiểu</div>'
+NHAN = '<div class="nhan"><span>Miễn phí</span><span>Chạy offline</span><span>Tiếng Việt</span></div>'
 
 JS_CAI_DAT = """() => {
   if (window.__ttCaiDat) return; window.__ttCaiDat = true;
@@ -736,7 +750,8 @@ JS_CAI_DAT = """() => {
         bao('🔄 App vừa được mở lại. Hãy bấm <b>F5</b> (hoặc <a href="javascript:location.reload()">bấm vào đây</a>) để tải lại trang.');
       } else bao(null);
     } catch (e) {
-      bao('⚠️ Mất kết nối với app. Hãy mở lại file <b>2_MO_VIENEU.bat</b>, rồi bấm <b>F5</b>.');
+      bao(window.__ttDaTat ? '⏻ App đã tắt. Muốn dùng lại: nhấp đúp biểu tượng <b>Giọng Đọc AI</b> ngoài Desktop.'
+        : '⚠️ Mất kết nối với app. Hãy mở lại app bằng biểu tượng <b>Giọng Đọc AI</b> ngoài Desktop, rồi bấm <b>F5</b>.');
     }
   };
   kiemTra(); setInterval(kiemTra, 4000);
@@ -775,7 +790,15 @@ JS_CAI_DAT = """() => {
 
 with gr.Blocks(title="Giọng Đọc AI · Tech Dễ Hiểu") as app:
     gr.HTML(f"<style>{CSS}</style>")
-    gr.HTML(DAU_TRANG)
+    with gr.Row(elem_classes="dau-trang"):
+        gr.HTML(TIEU_DE, elem_classes="dt-ten")
+        gr.HTML(NHAN, elem_classes="dt-nhan")
+        nut_tat = gr.Button("Tắt app", elem_classes="nut-tat ic-nguon", size="sm", scale=0)
+    with gr.Row(visible=False, elem_classes="hang xac-nhan") as hang_tat:
+        gr.HTML('<span class="hoi-xoa">Tắt app? Muốn dùng lại thì nhấp đúp biểu tượng <b>Giọng Đọc AI</b> ngoài Desktop.</span>')
+        nut_tat_ok = gr.Button("✓ Tắt", elem_classes="nut-xoa-ok", size="sm", scale=0)
+        nut_tat_huy = gr.Button("✕ Hủy", elem_classes="nut-huy", size="sm", scale=0)
+    o_da_tat = gr.HTML("")
 
     with gr.Tabs(elem_classes="tabs-chinh") as cac_tab:
         # =============== TAB 1: TAO GIONG ===============
@@ -1037,11 +1060,22 @@ with gr.Blocks(title="Giọng Đọc AI · Tech Dễ Hiểu") as app:
             return gr.Tabs(selected="tao"), gr.update(choices=ds_lua_chon(), value=TIEN_TO + ds[i])
         g_dung[i].click(dung_g, st_ds_g, [cac_tab, o_giong], show_progress="hidden")
 
+    def tat_app():
+        import threading
+        threading.Timer(1.0, lambda: os._exit(0)).start()
+        return (gr.update(visible=False),
+                '<div class="da-tat">App đã tắt. Bạn có thể đóng tab này.<br>Muốn dùng lại: nhấp đúp biểu tượng <b>Giọng Đọc AI</b> ngoài Desktop.</div>')
+    nut_tat.click(lambda: gr.update(visible=True), None, hang_tat, show_progress="hidden")
+    nut_tat_huy.click(lambda: gr.update(visible=False), None, hang_tat, show_progress="hidden")
+    nut_tat_ok.click(tat_app, None, [hang_tat, o_da_tat], show_progress="hidden").then(
+        None, None, None, js="() => { window.__ttDaTat = true; }")
+
     app.load(lambda: ve_lai(1), None, DAU_RA_DAY_DU, show_progress="hidden")
     app.load(lambda: ve_giong(1), None, DAU_RA_GIONG, show_progress="hidden")
     app.load(None, None, None, js=JS_CAI_DAT)
 
 if __name__ == "__main__":
     print("Giao diện đã sẵn sàng. Trình duyệt sẽ tự mở.")
-    app.queue().launch(server_name="127.0.0.1", server_port=7860, inbrowser=True, share=False,
+    app.queue().launch(server_name="127.0.0.1", server_port=int(os.environ.get("GRADIO_SERVER_PORT", "7860")),
+                       inbrowser=not os.environ.get("GDAI_KHONG_MO_TRINH_DUYET"), share=False,
                        allowed_paths=[THU_MUC_LUU, THU_MUC_GIONG])
