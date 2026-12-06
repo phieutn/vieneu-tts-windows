@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-if not exist "%~dp0scripts\mo_vieneu.ps1" (
+if not exist "%~dp0scripts\khoi_dong.py" (
   echo.
   echo   ============================================================
   echo     BẠN CHƯA GIẢI NÉN!
@@ -16,4 +16,11 @@ if not exist "%~dp0scripts\mo_vieneu.ps1" (
   pause
   exit /b 1
 )
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\mo_vieneu.ps1"
+if not exist "%~dp0tools\venv\Scripts\pythonw.exe" (
+  echo.
+  echo   Chưa cài đặt. Hãy nhấp đúp file 1_CAI_DAT.bat trước nhé.
+  echo.
+  pause
+  exit /b 1
+)
+start "" "%~dp0tools\venv\Scripts\pythonw.exe" "%~dp0scripts\khoi_dong.py"

@@ -22,9 +22,11 @@ Bộ cài và giao diện do kênh **Tech Dễ Hiểu** làm, dùng mô hình m�
 2. Nhấp đúp **`1_CAI_DAT.bat`** và chờ (5–15 phút tùy mạng).
    - Nếu Windows hỏi **"Open File – Security Warning"**: bấm **Run**. Nếu hiện **"Windows protected your PC"**: bấm **More info** → **Run anyway**. Cảnh báo này xuất hiện với mọi file tải từ mạng; toàn bộ code nằm công khai trong repo này để bạn tự kiểm tra.
    - Cài xong, bộ cài **tự mở app** trong trình duyệt và tạo biểu tượng **"Giọng Đọc AI"** ngoài Desktop.
-3. Những lần sau: nhấp đúp biểu tượng **"Giọng Đọc AI"** ngoài Desktop (hoặc file **`2_MO_VIENEU.bat`**). Trình duyệt tự mở app.
-   - Nếu trình duyệt không tự mở: mở Chrome và vào **`http://127.0.0.1:7860`**.
-   - **Giữ cửa sổ đen mở** trong lúc dùng. Đóng nó khi muốn tắt app.
+3. Những lần sau: nhấp đúp biểu tượng **"Giọng Đọc AI"** ngoài Desktop (hoặc file **`2_MO_VIENEU.bat`**).
+   - Hiện ô nhỏ **"Đang khởi động…"** trong lúc nạp mô hình (20–60 giây), rồi **trình duyệt mặc định** (Chrome, Edge, Cốc Cốc, Firefox…) tự mở app. Không có cửa sổ đen.
+   - App chạy ngầm cả khi bạn đóng tab trình duyệt. Nhấp đúp biểu tượng lần nữa là mở lại tab, không tốn thời gian chờ.
+   - Muốn tắt hẳn: bấm nút **Tắt app** ở cuối trang.
+   - Nếu có lỗi, sẽ hiện hộp thông báo của Windows kèm địa chỉ **`http://127.0.0.1:7860`** để bạn dán vào trình duyệt.
 
 ## Cách dùng
 
@@ -57,7 +59,7 @@ Bộ cài và giao diện do kênh **Tech Dễ Hiểu** làm, dùng mô hình m�
 | 5 | Tải mô hình giọng (~600 MB) vào `tools\models` và tạo thử file `giong_thu.wav` |
 | 6 | Tạo biểu tượng "Giọng Đọc AI" ngoài Desktop, rồi mở app |
 
-App chạy giao diện web (`scripts\giao_dien.py`) tại `http://127.0.0.1:7860`, **chỉ trong máy bạn**, không mở ra Internet.
+App chạy giao diện web (`scripts\giao_dien.py`, mở bằng `scripts\khoi_dong.py`) tại `http://127.0.0.1:7860`, **chỉ trong máy bạn**, không mở ra Internet. Nhật ký lỗi nằm ở `tools\nhat_ky.txt`.
 
 ## Gặp lỗi?
 
