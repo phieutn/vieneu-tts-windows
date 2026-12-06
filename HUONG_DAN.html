@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn · Giọng Đọc AI miễn phí · Tech Dễ Hiểu</title>
+<style>
+  :root { --cam: #EA580C; --cam-dam: #C2410C; --cam-nhat: #FFF4EC; --ngoc: #0F766E; --chu: #111827; --phu: #6B7280; --vien: #E5E7EB; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F6F5F2; color: var(--chu); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  .khung { max-width: 860px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { background: linear-gradient(120deg, #0F766E 0%, #115E59 55%, #7C5A2E 100%); color: #fff; border-radius: 18px; padding: 26px 28px; }
+  header h1 { margin: 0; font-size: 28px; display: flex; align-items: center; gap: 12px; }
+  header p { margin: 8px 0 0; opacity: .95; }
+  .nhan { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .nhan span { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 600; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+  nav a { color: var(--ngoc); background: #fff; border: 1px solid #99D5CC; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  nav a:hover { background: #E6F6F3; }
+  section { background: #fff; border: 1px solid var(--vien); border-radius: 16px; padding: 20px 24px; margin-top: 16px; }
+  h2 { margin: 0 0 10px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+  h2 .so { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--cam); color: #fff; align-items: center; justify-content: center; font-size: 16px; flex: 0 0 auto; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  b { color: #000; }
+  .chep { display: flex; align-items: stretch; gap: 8px; margin: 10px 0; }
+  .chep code, .chep pre { flex: 1; margin: 0; background: #F3F4F6; border: 1px solid var(--vien); border-radius: 10px; padding: 9px 12px;
+    font: 15px/1.55 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+  .chep button { flex: 0 0 auto; border: none; border-radius: 10px; background: var(--cam); color: #fff; font-weight: 700; font-size: 14px; padding: 0 16px; cursor: pointer; }
+  .chep pre { font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  td .chep button { padding: 5px 14px; }
+  .chep button:hover { background: var(--cam-dam); }
+  .chep button.xong { background: var(--ngoc); }
+  .meo { background: var(--cam-nhat); border: 1px solid #FDBA8C; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  .canh-bao { background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+  th, td { text-align: left; border-bottom: 1px solid var(--vien); padding: 8px 6px; vertical-align: top; }
+  th { color: var(--phu); font-weight: 600; }
+  a { color: var(--ngoc); font-weight: 600; }
+  footer { text-align: center; color: var(--phu); font-size: 14px; margin-top: 26px; }
+  kbd { background: #fff; border: 1px solid #D1D5DB; border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="khung">
+
+<header>
+  <h1>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+    Giọng Đọc AI tiếng Việt
+  </h1>
+  <p>Hướng dẫn cài và dùng từ A đến Z. Bấm nút <b style="color:#fff">Copy</b> để chép, không cần gõ.</p>
+  <div class="nhan"><span>Miễn phí</span><span>Không giới hạn ký tự</span><span>Chạy offline</span><span>Clone giọng của bạn</span></div>
+</header>
+
+<nav>
+  <a href="#chuan-bi">Cần chuẩn bị</a><a href="#tai">1. Tải về</a><a href="#cai">2. Cài đặt</a><a href="#dung">3. Tạo giọng</a>
+  <a href="#clone">4. Clone giọng</a><a href="#mau">Văn bản mẫu</a><a href="#meo">Mẹo đọc hay</a><a href="#loi">Gặp lỗi</a><a href="#go">Gỡ cài đặt</a>
+</nav>
+
+<section id="chuan-bi">
+  <h2>Cần chuẩn bị</h2>
+  <ul>
+    <li>Laptop hoặc PC chạy <b>Windows 10/11 (64-bit)</b>. <b>Không cần card đồ họa.</b></li>
+    <li>RAM từ <b>8 GB</b> trở lên (khuyên dùng).</li>
+    <li>Ổ cứng trống khoảng <b>3 GB</b>. Cài xong, thư mục nặng khoảng 1,5 GB.</li>
+    <li>Có Internet <b>ở lần cài đầu tiên</b>. Sau đó tắt mạng vẫn dùng được.</li>
+  </ul>
+</section>
+
+<section id="tai">
+  <h2><span class="so">1</span>Tải bộ cài và giải nén</h2>
+  <ol>
+    <li>Mở trình duyệt, vào trang bộ cài:
+      <div class="chep"><code>https://github.com/phieutn/vieneu-tts-windows</code><button>Copy</button></div></li>
+    <li>Bấm nút xanh <b>Code</b> → <b>Download ZIP</b>.</li>
+    <li>Mở thư mục <b>Downloads</b> → <b>chuột phải</b> vào file <code>vieneu-tts-windows-main.zip</code> → <b>Extract All</b> (Giải nén tất cả).</li>
+    <li>Nên chọn nơi giải nén ngắn gọn, ví dụ:
+      <div class="chep"><code>D:\</code><button>Copy</button></div>
+      rồi bấm <b>Extract</b>.</li>
+  </ol>
+  <div class="canh-bao">⚠️ <b>Phải giải nén trước.</b> Nếu nhấp đúp file ngay trong file ZIP, máy sẽ báo “BẠN CHƯA GIẢI NÉN!”.</div>
+</section>
+
+<section id="cai">
+  <h2><span class="so">2</span>Cài đặt (chỉ làm một lần)</h2>
+  <ol>
+    <li>Mở thư mục vừa giải nén → nhấp đúp <b>1_CAI_DAT.bat</b>.</li>
+    <li>Nếu Windows hỏi <b>Open File – Security Warning</b>: bấm <b>Run</b>.<br>
+        Nếu hiện màn hình xanh <b>Windows protected your PC</b>: bấm <b>More info</b> → <b>Run anyway</b>.</li>
+    <li>Chờ <b>5–15 phút</b> (tùy tốc độ mạng). Cửa sổ đen tự làm 6 bước, bạn không cần bấm gì.</li>
+    <li>Xong, app <b>tự mở trong trình duyệt</b> và ngoài Desktop có biểu tượng <b>Giọng Đọc AI</b>.</li>
+  </ol>
+  <h3>Những lần sau</h3>
+  <ul>
+    <li>Nhấp đúp biểu tượng <b>Giọng Đọc AI</b> ngoài Desktop (hoặc file <b>2_MO_VIENEU.bat</b>).</li>
+    <li>Hiện ô nhỏ “Đang khởi động…” khoảng 20–60 giây, rồi trình duyệt tự mở. Chrome, Edge, Cốc Cốc, Firefox đều được.</li>
+    <li>Nếu trình duyệt không tự mở, dán địa chỉ này vào trình duyệt:
+      <div class="chep"><code>http://127.0.0.1:7860</code><button>Copy</button></div></li>
+    <li>Dùng xong, bấm <b>Tắt app</b> ở góc trên bên phải để giải phóng RAM. Chỉ đóng tab thì app vẫn chạy ngầm.</li>
+  </ul>
+</section>
+
+<section id="dung">
+  <h2><span class="so">3</span>Tạo giọng đọc</h2>
+  <ol>
+    <li>Dán văn bản vào ô <b>Văn bản</b>. <b>Không giới hạn ký tự</b> (máy yếu nên dưới 10.000 ký tự mỗi lần).</li>
+    <li>Chọn <b>Giọng đọc</b> (25 giọng Nam, Bắc), <b>Tốc độ</b> (0.7x – 1.5x), <b>Định dạng</b> (wav hoặc mp3).</li>
+    <li>Bấm <b>Tạo giọng</b>. Nút hiện vòng xoay và số giây. Xong, giọng tự phát.</li>
+    <li>Mục <b>Giọng đã tạo</b>: nghe lại, <b>Tải về</b>, xóa, hoặc <b>Mở thư mục</b> để kéo file vào CapCut, Premiere…</li>
+  </ol>
+  <div class="meo">💡 Người mới: bấm các nút <b>Thử nhanh</b> (Tin tức, Kể chuyện, Quảng cáo, Hướng dẫn). App điền sẵn văn mẫu và chọn giọng hợp.</div>
+  <h3>Hiệu ứng (bấm nút hoặc gõ vào văn bản)</h3>
+  <table>
+    <tr><th>Hiệu ứng</th><th>Gõ vào văn bản</th><th></th></tr>
+    <tr><td>Cười</td><td><code>[cười]</code></td><td><div class="chep" style="margin:0"><code style="display:none">[cười]</code><button>Copy</button></div></td></tr>
+    <tr><td>Thở dài</td><td><code>[thở dài]</code></td><td><div class="chep" style="margin:0"><code style="display:none">[thở dài]</code><button>Copy</button></div></td></tr>
+    <tr><td>E hèm</td><td><code>[hắng giọng]</code></td><td><div class="chep" style="margin:0"><code style="display:none">[hắng giọng]</code><button>Copy</button></div></td></tr>
+  </table>
+</section>
+
+<section id="clone">
+  <h2><span class="so">4</span>Clone giọng của bạn</h2>
+  <ol>
+    <li>Mở tab <b>Giọng của tôi</b>.</li>
+    <li>Bấm <b>Tải file</b> (wav, mp3, m4a…) hoặc <b>Ghi âm</b> → <b>Bắt đầu ghi</b> → nói rõ <b>3–8 giây</b> → <b>Dừng ghi</b>.</li>
+    <li>Nghe lại, gõ <b>tên giọng</b> rồi nhấn <kbd>Enter</kbd> (hoặc bấm <b>Lưu giọng</b>).</li>
+    <li>Bấm <b>Dùng giọng này</b> → app chuyển sang tab Tạo giọng và chọn sẵn giọng đó.</li>
+  </ol>
+  <p>Câu gợi ý để ghi âm:</p>
+  <div class="chep"><pre>Xin chào các bạn, mình đang thử tạo giọng đọc AI bằng chính giọng của mình. Hôm nay trời đẹp, mình rất vui được gặp mọi người.</pre><button>Copy</button></div>
+  <div class="meo">💡 Ghi ở chỗ yên tĩnh, không nhạc nền, nói tự nhiên như đang trò chuyện. Giọng mẫu <b>chỉ lưu trên máy bạn</b> (thư mục <code>giong_cua_toi</code>).</div>
+  <div class="canh-bao">⚠️ Chỉ dùng giọng của bạn hoặc người đã đồng ý. Không dùng giọng người khác để giả mạo hay lừa đảo.</div>
+</section>
+
+<section id="mau">
+  <h2>Văn bản mẫu để thử</h2>
+  <h3>Review sản phẩm</h3>
+  <div class="chep"><pre>Chào cả nhà! Hôm nay mình đập hộp chiếc tai nghe giá chưa tới ba trăm nghìn [cười]. Thật sự mình không nghĩ nó lại hay đến vậy… cùng xem nhé!</pre><button>Copy</button></div>
+  <h3>Đọc truyện</h3>
+  <div class="chep"><pre>Đêm đó, gió rít từng cơn qua khe cửa. Cô bé ôm chặt chiếc gối nhỏ, khẽ thì thầm [thở dài]… Ngày mai, mọi chuyện sẽ khác.</pre><button>Copy</button></div>
+  <h3>Bài giảng</h3>
+  <div class="chep"><pre>[hắng giọng] Bài học hôm nay gồm ba phần. Phần một, khái niệm. Phần hai, ví dụ. Phần ba, bài tập thực hành.</pre><button>Copy</button></div>
+  <h3>Quảng cáo bán hàng</h3>
+  <div class="chep"><pre>Chỉ trong tuần này! Giảm ngay ba mươi phần trăm cho tất cả sản phẩm. Miễn phí giao hàng toàn quốc. Nhanh tay đặt ngay hôm nay!</pre><button>Copy</button></div>
+</section>
+
+<section id="meo">
+  <h2>Mẹo để AI đọc hay hơn</h2>
+  <ol>
+    <li><b>Dấu câu:</b> dấu phẩy nghỉ ngắn, dấu chấm nghỉ dài, “…” để ngập ngừng, “!” để đọc mạnh.</li>
+    <li><b>Xuống dòng</b> khi chuyển ý, AI nghỉ lâu hơn.</li>
+    <li><b>Viết số, chữ tắt thành chữ:</b> “300k” → “ba trăm nghìn”, “TP.HCM” → “Thành phố Hồ Chí Minh”.</li>
+    <li><b>Câu ngắn</b>, dưới 25 chữ, giống văn nói.</li>
+    <li><b>Hiệu ứng vừa phải:</b> một [cười] đúng chỗ là đủ.</li>
+    <li>Đọc truyện: tốc độ <b>0.9x</b>. Video ngắn TikTok, Shorts: <b>1.1x – 1.2x</b>.</li>
+  </ol>
+</section>
+
+<section id="loi">
+  <h2>Gặp lỗi?</h2>
+  <table>
+    <tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
+    <tr><td>Báo “BẠN CHƯA GIẢI NÉN!”</td><td>Chuột phải file ZIP → Extract All, rồi mở thư mục vừa giải nén.</td></tr>
+    <tr><td>Báo “Chưa cài đặt”</td><td>Nhấp đúp <b>1_CAI_DAT.bat</b> trước.</td></tr>
+    <tr><td>Cài bị dừng giữa chừng</td><td>Kiểm tra mạng và ổ cứng còn trống, rồi chạy lại <b>1_CAI_DAT.bat</b>. Phần đã tải sẽ không phải tải lại.</td></tr>
+    <tr><td>Trình duyệt không tự mở</td><td>Dán <code>http://127.0.0.1:7860</code> vào trình duyệt.</td></tr>
+    <tr><td>Trang báo “Mất kết nối với app”</td><td>Nhấp đúp biểu tượng <b>Giọng Đọc AI</b> ngoài Desktop, rồi bấm <kbd>F5</kbd>.</td></tr>
+    <tr><td>Lỗi khác</td><td>Chụp màn hình, gửi kèm file <code>tools\nhat_ky.txt</code> trong bình luận dưới video của kênh <b>Tech Dễ Hiểu</b>.</td></tr>
+  </table>
+</section>
+
+<section id="go">
+  <h2>Gỡ cài đặt</h2>
+  <p>Xóa <b>thư mục đã giải nén</b> và <b>biểu tượng Giọng Đọc AI</b> ngoài Desktop là xong. Bộ cài không cài gì vào Windows.</p>
+</section>
+
+<footer>
+  Bộ cài và giao diện: kênh <b>Tech Dễ Hiểu</b> · Mô hình giọng: <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank">VieNeu-TTS</a> (mã nguồn mở).<br>
+  Dùng cho mục đích thương mại? Vui lòng đọc giấy phép của VieNeu-TTS trước.
+</footer>
+
+</div>
+<script>
+  // nut Copy: chep chu trong o ben canh
+  document.querySelectorAll('.chep button').forEach(function (nut) {
+    nut.addEventListener('click', function () {
+      var o = nut.parentElement.querySelector('code, pre');
+      var chu = o.textContent;
+      var xong = function () {
+        nut.textContent = 'Đã copy ✓'; nut.classList.add('xong');
+        setTimeout(function () { nut.textContent = 'Copy'; nut.classList.remove('xong'); }, 1600);
+      };
+      var cachCu = function () {
+        var t = document.createElement('textarea'); t.value = chu; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); xong(); } catch (e) {}
+        document.body.removeChild(t);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(chu).then(xong, cachCu);
+      } else { cachCu(); }
+    });
+  });
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@ Bộ cài và giao diện do kênh **Tech Dễ Hiểu** làm, dùng mô hình m�
 
 > 🎬 Video hướng dẫn: kênh YouTube **Tech Dễ Hiểu**
 
+> 📄 Sau khi giải nén, mở file **`HUONG_DAN.html`** (nhấp đúp) để xem hướng dẫn có sẵn nút **Copy** cho link, địa chỉ và văn bản mẫu.
+
 ## Cần chuẩn bị
 
 - Laptop hoặc PC chạy **Windows 10/11 (64-bit)**
